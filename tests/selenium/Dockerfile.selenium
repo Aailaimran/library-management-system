@@ -1,18 +1,17 @@
 FROM python:3.11-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    wget \
-    curl \
-    unzip \
-    gnupg \
+RUN apt-get update && apt-get install -y \
     chromium \
     chromium-driver \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --no-cache-dir selenium
 
+COPY selenium_test.py /app/selenium_test.py
+
 WORKDIR /app
 
-COPY selenium_test.py /app/selenium_test.py
+ENV PYTHONUNBUFFERED=1
 
 CMD ["python", "selenium_test.py"]
