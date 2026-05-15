@@ -191,7 +191,12 @@ window.removeBook = async (id) => {
   if (!confirm("Delete this book?")) return;
 
   try {
-    const response = await fetch(`${API.books}/${id}`, { method: "DELETE" });
+    const response = await fetch(`${API.books}/${id}`, {
+      method: "DELETE",
+      headers: {
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {})
+      }
+    });
     const data = await response.json();
     if (!response.ok) throw new Error(data.message || "Failed to delete book");
     showMessage(messageBox, data.message || "Book deleted");
@@ -335,7 +340,10 @@ bookForm.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(url, {
       method,
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {})
+      },
       body: JSON.stringify(payload)
     });
     const data = await response.json();
